@@ -130,7 +130,8 @@ repo: https://github.com/WinnixShih/my-project
 | `keystatic.config.ts` | 網頁後台的設定（欄位、儲存位置） |
 | `src/content/` | 小語、文章、專案的 Markdown 檔 |
 | `src/pages/` | 各頁面與路由（首頁、小語、文章、專案、關於、404） |
-| `src/components/` | 共用元件（側欄、文章列表） |
+| `src/assets/` | 會經過壓縮處理的圖片（大頭照，換照片直接覆蓋 `avatar.jpg`） |
+| `src/components/` | 共用元件（側欄、文章列表、大頭照） |
 | `src/layouts/` | 頁面版型 |
 | `src/lib/` | 讀取與排序小語、文章、專案的工具函式 |
 | `src/styles/` | 全站 CSS |

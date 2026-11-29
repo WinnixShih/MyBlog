@@ -13,6 +13,9 @@ export const ABOUT_SHORT = '喜歡記錄生活的人，偶爾寫寫興趣和正�
 /** 作者的 GitHub 個人頁網址，顯示於關於頁的聯絡方式。 */
 export const GITHUB_URL = 'https://github.com/WinnixShih';
 
+/** 部落格專用的聯絡信箱，顯示於關於頁。 */
+export const CONTACT_EMAIL = 'winnixshih@gmail.com';
+
 /** 頁首導覽列的連結，依陣列順序顯示。 */
 export const NAV_LINKS = [
   { label: '小語', href: '/notes/' },

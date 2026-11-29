@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import { AUTHOR } from '../consts';
+
+interface Props {
+  /** 顯示的邊長（px），照片為正方形。 */
+  size: number;
+}
+
+const { size } = Astro.props;
+---
+
+<Image
+  class="avatar"
+  src={avatar}
+  alt={`${AUTHOR} 的照片`}
+  width={size}
+  height={size}
+  densities={[1, 2]}
+/>
+
+<style>
+  .avatar {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+</style>

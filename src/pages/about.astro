@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHOR, GITHUB_URL } from '../consts';
+import Avatar from '../components/Avatar.astro';
+import { AUTHOR, CONTACT_EMAIL, GITHUB_URL } from '../consts';
 ---
 
 <BaseLayout title="關於我" showSidebar={false}>
   <div class="about">
     <h1 class="heading">關於我</h1>
-    <div class="photo">照片</div>
+    <div class="photo"><Avatar size={200} /></div>
     <p>我是 {AUTHOR}。</p>
     <p>職場新鮮人，目前是一位後端工程師。喜歡吃好吃的，平常的興趣是運動打排球、追追劇，偶爾看看書。</p>
     <p>正在探索人生，嘗試新鮮的事。想有一個自己的網站（所以有了這裡！），放一些心情小語、小專案和生活紀錄。</p>
     <p class="contact">
-      找我：<a href={GITHUB_URL}>GitHub</a>
+      找我：<a href={GITHUB_URL}>GitHub</a> ／ <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </p>
   </div>
 </BaseLayout>
@@ -26,15 +27,6 @@ import { AUTHOR, GITHUB_URL } from '../consts';
     font-size: 1.6rem;
   }
   .photo {
-    width: 100%;
-    max-width: 24em;
-    aspect-ratio: 4 / 3;
-    background: #d8d3c8;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
     margin-bottom: 20px;
   }
 </style>

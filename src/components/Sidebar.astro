@@ -1,9 +1,10 @@
 ---
+import Avatar from './Avatar.astro';
 import { ABOUT_SHORT, AUTHOR } from '../consts';
 ---
 
 <aside class="sidebar">
-  <div class="photo">照片</div>
+  <Avatar size={160} />
   <p class="greeting">嗨，我是 {AUTHOR}</p>
   <p class="intro">{ABOUT_SHORT}</p>
   <a class="more" href="/about/">更多關於我 →</a>
@@ -13,16 +14,6 @@ import { ABOUT_SHORT, AUTHOR } from '../consts';
   .sidebar {
     border-left: 1px solid var(--line);
     padding-left: 26px;
-  }
-  .photo {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    background: #d8d3c8;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
   }
   .greeting {
     font-weight: 700;
