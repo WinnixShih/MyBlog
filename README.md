@@ -4,9 +4,9 @@ Chuan 的個人部落格，放短短的小語、長篇的文章，還有自己�
 
 ## 網站
 
-https://my-blog-seven-sand.vercel.app
+https://www.winnixgrowth.com
 
-部署在 Vercel，連結 GitHub 後，push 到 `main` 會自動部署。之後會搬到自己的網域。
+部署在 Vercel，連結 GitHub 後，push 到 `main` 會自動部署。網域 `winnixgrowth.com` 設定在 Vercel 專案的 Domains；Vercel 預設的 `my-blog-seven-sand.vercel.app` 仍然存在，對外一律用自己的網域。
 
 ## 技術
 
@@ -109,7 +109,7 @@ repo: https://github.com/WinnixShih/my-project
 | 環境 | 入口 | 存檔時 |
 | :-- | :-- | :-- |
 | 本機 | http://127.0.0.1:4321/keystatic | 直接修改專案裡的檔案 |
-| 正式 | https://my-blog-seven-sand.vercel.app/keystatic | commit 到 `main`，Vercel 自動部署，約一分鐘後上線 |
+| 正式 | https://www.winnixgrowth.com/keystatic | commit 到 `main`，Vercel 自動部署，約一分鐘後上線 |
 
 - 正式環境要用 GitHub 登入，只有對這個 repo 有寫入權限的帳號才能存檔。
 - 正式環境需要四個環境變數，填在 Vercel 的 Environment Variables：`KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`。
@@ -117,7 +117,7 @@ repo: https://github.com/WinnixShih/my-project
 
 1. 在本機暫時把 `keystatic.config.ts` 的 storage 改成一律 `{ kind: 'github', repo: 'WinnixShih/MyBlog' }`（這個改動不要 commit）。
 2. `npm run dev`，打開 `http://127.0.0.1:4321/keystatic`，會出現建立 GitHub App 的引導。
-3. 引導中的 deployed URL 欄填 `https://my-blog-seven-sand.vercel.app`（沒填的話正式環境的 GitHub 登入會失敗），然後建立 App。
+3. 引導中的 deployed URL 欄填 `https://www.winnixgrowth.com`（沒填的話正式環境的 GitHub 登入會失敗），然後建立 App。之後換網域時，要到 GitHub App 設定頁的 Callback URL 加上 `https://<新網域>/api/keystatic/github/oauth/callback`，否則在新網域登入後台會失敗。
 4. 完成後四個值會自動寫進本機 `.env`（`.env` 已被 git 忽略）。
 5. 安裝 App 時選「Only select repositories」，只選 `MyBlog`。裝完 GitHub 會跳回 `127.0.0.1`，本機伺服器沒開時顯示連不上是正常的。到 https://github.com/settings/installations 確認清單裡有這個 App；沒裝的話登入和瀏覽都正常，但存檔會出現「The GitHub App is unable to commit to the repository」。
 6. `git checkout keystatic.config.ts` 還原 storage 設定。
