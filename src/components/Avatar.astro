@@ -4,29 +4,20 @@ import avatar from '../assets/avatar.jpg';
 import { AUTHOR } from '../consts';
 
 interface Props {
-  /** 顯示的邊長（px），照片為正方形。 */
-  size: number;
+  /** 顯示寬度（px），高度依照片原本比例計算，不裁切。 */
+  width: number;
 }
 
-const { size } = Astro.props;
+const { width } = Astro.props;
 ---
 
-<Image
-  class="avatar"
-  src={avatar}
-  alt={`${AUTHOR} 的照片`}
-  width={size}
-  height={size}
-  densities={[1, 2]}
-/>
+<Image class="avatar" src={avatar} alt={`${AUTHOR} 的照片`} width={width} densities={[1, 2]} />
 
 <style>
   .avatar {
     display: block;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
     border-radius: 8px;
   }
 </style>
