@@ -19,7 +19,7 @@ export const CONTACT_EMAIL = 'winnixshih@gmail.com';
 /** 頁首導覽列的連結，依陣列順序顯示。 */
 export const NAV_LINKS = [
   { label: '小語', href: '/notes/' },
-  { label: '文章', href: '/' },
+  { label: '文章', href: '/posts/' },
   { label: '專案', href: '/projects/' },
   { label: '關於', href: '/about/' },
 ] as const;

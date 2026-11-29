@@ -1,11 +1,103 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
-import { getPublishedPosts } from '../lib/posts';
+import { getLatestFeed } from '../lib/feed';
+import { formatDate } from '../lib/posts';
 
-const posts = await getPublishedPosts();
+const items = await getLatestFeed(10);
 ---
 
 <BaseLayout>
-  <PostList posts={posts} />
+  <h1 class="heading">最近</h1>
+  {
+    items.length === 0 ? (
+      <p class="empty">還沒有內容。</p>
+    ) : (
+      <div class="feed">
+        {items.map((item) => (
+          <article class="item">
+            <div class="meta">
+              {formatDate(item.date)}
+              <span class="kind">{item.kind === 'note' ? '小語' : '文章'}</span>
+            </div>
+            {item.kind === 'note' ? (
+              <a class="excerpt" href={item.href}>
+                {item.excerpt}
+              </a>
+            ) : (
+              <>
+                <h2 class="title">
+                  <a href={item.href}>{item.title}</a>
+                </h2>
+                {item.description && <p class="description">{item.description}</p>}
+              </>
+            )}
+          </article>
+        ))}
+      </div>
+    )
+  }
+  <p class="more">
+    <a href="/notes/">看全部小語 →</a>
+    <a href="/posts/">看全部文章 →</a>
+  </p>
 </BaseLayout>
+
+<style>
+  .heading {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .empty {
+    color: var(--muted);
+  }
+  .item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .item:first-child {
+    padding-top: 0;
+  }
+  .meta {
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+  .kind {
+    margin-left: 8px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+  .excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-top: 4px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  .title {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .description {
+    margin: 6px 0 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0 0;
+    font-size: 0.9rem;
+  }
+  .more a {
+    text-decoration: underline;
+  }
+</style>

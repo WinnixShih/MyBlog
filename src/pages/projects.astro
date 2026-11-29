@@ -22,8 +22,8 @@ const projects = await getPublishedProjects();
             {project.data.tech.length > 0 && <p class="tech">{project.data.tech.join('・')}</p>}
             {(project.data.url || project.data.repo) && (
               <p class="links">
-                {project.data.url && <a href={project.data.url}>看網頁 →</a>}
-                {project.data.repo && <a href={project.data.repo}>原始碼 →</a>}
+                {project.data.url && <a href={project.data.url} target="_blank" rel="noopener noreferrer">看網頁 →</a>}
+                {project.data.repo && <a href={project.data.repo} target="_blank" rel="noopener noreferrer">原始碼 →</a>}
               </p>
             )}
           </article>

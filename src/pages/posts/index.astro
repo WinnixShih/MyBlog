@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="文章" showSidebar={false}>
+  <div class="posts">
+    <h1 class="heading">文章</h1>
+    <PostList posts={posts} emptyMessage="還沒有文章，寫好了會放在這裡。" />
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    max-width: 40em;
+  }
+  .heading {
+    margin: 0 0 20px;
+    font-size: 1.6rem;
+  }
+</style>
